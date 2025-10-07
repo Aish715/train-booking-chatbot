@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hover-Animated Chatbot Icon</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+    }
+
+    .chatbot-button {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 80px;
+      height: 80px;
+      border: none;
+      border-radius: 50%;
+      background-color: transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      z-index: 999;
+      padding: 0;
+    }
+
+    .chatbot-button:hover {
+      transform: scale(1.1) rotate(-5deg);
+    }
+
+    .chatbot-button dotlottie-player {
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .chatbox {
+      position: fixed;
+      bottom: 110px;
+      right: 24px;
+      width: 300px;
+      height: 400px;
+      background-color: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 1000;
+    }
+
+    .chatbox-header {
+      background-color: #f97316;
+      color: white;
+      padding: 12px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .chatbox-messages {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+    }
+
+    .chatbox-input {
+      padding: 10px;
+      border-top: 1px solid #eee;
+    }
+
+    .chatbox-input input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Chatbot Button with Lottie -->
+  <button class="chatbot-button" onclick="toggleChat()" id="chatbot-button">
+    <script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs" type="module"></script>
+    <dotlottie-player
+      id="chatbot-lottie"
+      src="https://lottie.host/d086a72c-c5be-4be9-94a4-dcf2a09f6cb5/H1O2z8SmSG.lottie"
+      background="transparent"
+      speed="1"
+      loop
+      autoplay="false">
+    </dotlottie-player>
+  </button>
+
+  <!-- Chatbox -->
+  <div class="chatbox" id="chatbox">
+    <div class="chatbox-header">Assistant</div>
+    <div class="chatbox-messages">
+      <p>Hello! How can I help you today?</p>
+    </div>
+    <div class="chatbox-input">
+      <input type="text" placeholder="Type a message..." />
+    </div>
+  </div>
+
+  <script>
+    function toggleChat() {
+      const box = document.getElementById('chatbox');
+      box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    // Control animation on hover
+    const button = document.getElementById('chatbot-button');
+    const lottie = document.getElementById('chatbot-lottie');
+
+    button.addEventListener('mouseenter', () => {
+      lottie.play();
+    });
+
+    button.addEventListener('mouseleave', () => {
+      lottie.stop();
+    });
+  </script>
+</body>
+</html>

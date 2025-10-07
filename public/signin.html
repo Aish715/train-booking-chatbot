@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login/Signup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+   
+</head>
+<style>
+.white-wave {
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 40%);
+box-shadow: 0 10px 15px -3px rgba(255, 255, 255, 0.3);
+
+}</style>
+<body class="bg-gray-100 relative min-h-screen">
+
+    <!-- Map Background -->
+    <div id="map" class="absolute inset-0 z-0"></div>
+
+      
+    <header class="text-white relative z-10 overflow-visible" style="background: linear-gradient(270deg, #003349, #004d66, #007399, #00B8FF, #007399, #004d66, #003349); background-size: 1200% 1200%; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.7);">
+
+
+        <!-- White wave animation layer -->
+        <div class="white-wave absolute top-0 left-0 w-[200%] h-full pointer-events-none mix-blend-overlay opacity-30"></div>
+      <div class="container mx-auto flex flex-wrap p-5 flex-col md:flex-row items-center">
+    
+        <!-- Logo -->
+        <a href="/templates/home.html" class="flex title-font font-medium items-center text-white mb-4 md:mb-0">
+          <img src="/sparrow-bird-logo-66375afa-8580-4fc5-ab71-6ff9a127271d.jpg" alt="Logo" class="w-10 h-10 rounded-full object-cover">
+          <span class="ml-3 text-xl font-semibold">SparrowTravels</span>
+        </a>
+    
+        <!-- Navigation -->
+        <nav class="md:ml-auto md:mr-auto flex flex-wrap items-center text-base justify-center space-x-6">
+    
+          <!-- Trains Dropdown -->
+          <div x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" class="relative">
+            <a class="text-white hover:text-gray-300 cursor-pointer" @click="open = !open">Trains</a>
+            <div x-show="open" class="absolute mt-2 w-48 bg-white rounded-md shadow-lg z-20" x-transition>
+              <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Search Trains</a>
+              <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Train Offers</a>
+              <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Train Routes</a>
+            </div>
+          </div>
+    
+          <!-- Buses Dropdown -->
+          <div x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" class="relative">
+            <a class="text-white hover:text-gray-300 cursor-pointer" @click="open = !open">Buses</a>
+            <div x-show="open" class="absolute mt-2 w-48 bg-white rounded-md shadow-lg z-20" x-transition>
+              <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Bus Tickets</a>
+              <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Bus Routes</a>
+            </div>
+          </div>
+    
+          <!-- Flights Dropdown -->
+          <div x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" class="relative">
+            <a class="text-white hover:text-gray-300 cursor-pointer" @click="open = !open">Flights</a>
+            <div x-show="open" class="absolute mt-2 w-48 bg-white rounded-md shadow-lg z-20" x-transition>
+              <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Search Flights</a>
+              <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Flight Deals</a>
+            </div>
+          </div>
+    
+          <!-- Hotels Dropdown -->
+          <div x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" class="relative">
+            <a class="text-white hover:text-gray-300 cursor-pointer" @click="open = !open">Hotels</a>
+            <div x-show="open" class="absolute mt-2 w-48 bg-white rounded-md shadow-lg z-20" x-transition>
+              <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Book Hotels</a>
+              <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Hotel Offers</a>
+            </div>
+          </div>
+    
+        </nav>
+    
+        <!-- Sign Up Button -->
+        <button id="header-signup" class="inline-flex items-center bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded text-base">
+          Sign Up
+        </button>
+    
+      </div>
+    </header>
+
+    <!-- Auth Box -->
+    <section class="relative z-10 flex items-center justify-center min-h-screen px-4">
+        <div class="bg-white rounded-lg shadow-lg p-8 w-full max-w-md">
+            <img class="mx-auto h-10 w-auto" src="/sparrow-bird-logo-66375afa-8580-4fc5-ab71-6ff9a127271d.jpg" alt="Your Company">
+            <h2 class="mt-10 text-center text-2xl/9 font-bold tracking-tight text-gray-900">Sign in to your account</h2>
+
+            <!-- Login Form -->
+            <form id="login-form" class="space-y-4">
+                <input id="login-username" type="text" placeholder="Email" required class="w-full px-4 py-2 border rounded">
+                <input id="login-password" type="password" placeholder="Password" required class="w-full px-4 py-2 border rounded">
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded">Sign In</button>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="register-form" style="display: none;" class="space-y-4">
+                <input id="register-username" type="text" placeholder="Username" required class="w-full px-4 py-2 border rounded">
+                <input id="register-password" type="password" placeholder="Password" required class="w-full px-4 py-2 border rounded">
+                <input id="register-email" type="email" placeholder="Email" required class="w-full px-4 py-2 border rounded">
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded">Sign Up</button>
+            </form>
+
+            <!-- Toggle Buttons -->
+            <div class="text-center mt-4">
+                <button id="switch-to-register" class="text-indigo-600 hover:underline mr-2">Sign-up</button>
+                <button id="switch-to-login" class="text-indigo-600 hover:underline">Sign-in</button>
+            </div>
+
+            <!-- Already have an account? -->
+            <div id="switch-to-login-text" class="text-center mt-4" style="display: none;">
+                <span class="text-indigo-600 hover:underline">Already have an account? Sign In</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-white bg-indigo-700 bg-opacity-80 relative z-10">
+        <div class="container px-5 py-8 mx-auto flex items-center sm:flex-row flex-col">
+            <a class="flex title-font font-medium items-center md:justify-start justify-center text-gray-900">
+                <img src="/sparrow-bird-logo-66375afa-8580-4fc5-ab71-6ff9a127271d.jpg" alt="Logo" class="w-10 h-10 rounded-full object-cover">
+                <span class="ml-3 text-xl text-white">SparrowTravels</span>
+            </a>
+            <p class="text-sm text-WHITE-500 sm:ml-4 sm:pl-4 sm:border-l-2 sm:border-gray-200 sm:py-2 sm:mt-0 mt-4">© IRCTC Approaved
+                <a href="https://www.irctc.co.in/nget/train-search" class="text-WHITE-600 ml-1" rel="noopener noreferrer" target="_blank">Visit IRCTC</a>
+            </p>
+            <span class="inline-flex sm:ml-auto sm:mt-0 mt-4 justify-center sm:justify-start">
+                <!-- Social Media Icons -->
+            </span>
+        </div>
+    </footer>
+    <script src="/static/script.js"></script>
+    <!-- Firebase App (the core Firebase SDK) -->
+<!-- Firebase SDKs (COMPAT version for simple HTML/JS apps) -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+
+<script>
+      //header animation 
+    
+   let position = 0;
+let direction = 1;
+const header = document.querySelector('header');
+
+function animateBackground() {
+  position += direction * 0.05; // 🌟 much slower (was 0.5)
+
+  if (position > 100 || position < 0) {
+    direction *= -1;
+  }
+
+  header.style.backgroundPosition = position + "% 50%";
+
+  requestAnimationFrame(animateBackground);
+}
+
+animateBackground();
+
+let wave = document.querySelector('.white-wave');
+let wavePos = -50;
+
+function animateWave() {
+  wavePos += 0.02; // 🌟 much slower wave (was 0.1)
+
+  if (wavePos > 100) {
+    wavePos = -50;
+  }
+
+  wave.style.left = wavePos + "%";
+
+  requestAnimationFrame(animateWave);
+}
+
+animateWave();
+  const firebaseConfig = {
+    apiKey: "AIzaSyDmxZKHPmzlt62DNCZ07ShxpOUbz9u7ayk",
+    authDomain: "ticket-chatbot.firebaseapp.com",
+    projectId: "ticket-chatbot",
+    storageBucket: "ticket-chatbot.appspot.com",
+    messagingSenderId: "728644133714",
+    appId: "1:728644133714:web:9631db78b849f17d2a908b",
+    measurementId: "G-V3SRML2F3K"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+</script>
+
+
+
+
+   
+</body>
+
+</html>

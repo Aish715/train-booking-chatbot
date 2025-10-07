@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payments</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <style>/* Fade transitions */
+    .fade-enter-active, .fade-leave-active {
+      transition: opacity 0.3s;
+    }
+    .fade-enter, .fade-leave-to {
+      opacity: 0;
+    }
+    
+    /* Button disabled state handled by Tailwind classes in HTML */
+    /* Additional optional styles if needed: */
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .white-wave {
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 40%);
+  box-shadow: 0 10px 15px -3px rgba(255, 255, 255, 0.3);
+
+}
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  
+  <header class="text-white relative z-10 overflow-visible" style="background: linear-gradient(270deg, #003349, #004d66, #007399, #00B8FF, #007399, #004d66, #003349); background-size: 1200% 1200%; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.7);">
+
+
+    <!-- White wave animation layer -->
+    <div class="white-wave absolute top-0 left-0 w-[200%] h-full pointer-events-none mix-blend-overlay opacity-30"></div>
+  <div class="container mx-auto flex flex-wrap p-5 flex-col md:flex-row items-center">
+
+    <!-- Logo -->
+    <a href="/templates/home.html" class="flex title-font font-medium items-center text-white mb-4 md:mb-0">
+      <img src="/sparrow-bird-logo-66375afa-8580-4fc5-ab71-6ff9a127271d.jpg" alt="Logo" class="w-10 h-10 rounded-full object-cover">
+      <span class="ml-3 text-xl font-semibold">SparrowTravels</span>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="md:ml-auto md:mr-auto flex flex-wrap items-center text-base justify-center space-x-6">
+
+      <!-- Trains Dropdown -->
+      <div x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" class="relative">
+        <a class="text-white hover:text-gray-300 cursor-pointer" @click="open = !open">Trains</a>
+        <div x-show="open" class="absolute mt-2 w-48 bg-white rounded-md shadow-lg z-20" x-transition>
+          <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Search Trains</a>
+          <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Train Offers</a>
+          <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Train Routes</a>
+        </div>
+      </div>
+
+      <!-- Buses Dropdown -->
+      <div x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" class="relative">
+        <a class="text-white hover:text-gray-300 cursor-pointer" @click="open = !open">Buses</a>
+        <div x-show="open" class="absolute mt-2 w-48 bg-white rounded-md shadow-lg z-20" x-transition>
+          <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Bus Tickets</a>
+          <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Bus Routes</a>
+        </div>
+      </div>
+
+      <!-- Flights Dropdown -->
+      <div x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" class="relative">
+        <a class="text-white hover:text-gray-300 cursor-pointer" @click="open = !open">Flights</a>
+        <div x-show="open" class="absolute mt-2 w-48 bg-white rounded-md shadow-lg z-20" x-transition>
+          <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Search Flights</a>
+          <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Flight Deals</a>
+        </div>
+      </div>
+
+      <!-- Hotels Dropdown -->
+      <div x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" class="relative">
+        <a class="text-white hover:text-gray-300 cursor-pointer" @click="open = !open">Hotels</a>
+        <div x-show="open" class="absolute mt-2 w-48 bg-white rounded-md shadow-lg z-20" x-transition>
+          <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Book Hotels</a>
+          <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100">Hotel Offers</a>
+        </div>
+      </div>
+
+    </nav>
+
+    <!-- Sign Up Button -->
+    <button id="header-signup" class="inline-flex items-center bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1 rounded text-base">
+      Sign Up
+    </button>
+
+  </div>
+</header>
+<!-- Hero Section -->
+<section class="flex-grow flex items-center justify-center py-16 px-8 bg-pink-100">
+  <div class="flex flex-col md:flex-row w-full max-w-7xl gap-12">
+  
+    <!-- Left Side: 2 Boxes -->
+    <div class="flex flex-col w-full md:w-1/2 gap-8">
+      <!-- Box 1 -->
+      <div class="bg-white p-8 rounded-2xl shadow-xl h-60 flex flex-col justify-center">
+        <h2 class="text-3xl font-bold mb-2">FROM:CNB       TO:NDEL </h2>
+        <p class="text-gray-600 text-lg">Fast and reliable transactions for your bookings.</p>
+      </div>
+
+      <!-- Box 2 -->
+      <div class="bg-white p-8 rounded-2xl shadow-xl h-60 flex flex-col justify-center">
+        <h2 class="text-3xl font-bold mb-2">24/7 Support</h2>
+        <p class="text-gray-600 text-lg">Our team is available any time you need help.</p>
+      </div>
+    </div>
+
+    <!-- Right Side: Form -->
+    <div class="w-full md:w-1/2 flex justify-center">
+      <form id="payment-form" class="bg-white p-10 rounded-2xl shadow-2xl w-full max-w-lg">
+        
+        <!-- First and Last Name -->
+        <div class="flex flex-wrap -mx-3 mb-6">
+          <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">
+            <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="first-name">
+              First Name
+            </label>
+            <input class="appearance-none block w-full bg-gray-200 text-gray-700 border rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white" id="first-name" type="text" placeholder="Jane" required>
+          </div>
+          <div class="w-full md:w-1/2 px-3">
+            <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="last-name">
+              Last Name
+            </label>
+            <input class="appearance-none block w-full bg-gray-200 text-gray-700 border rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white" id="last-name" type="text" placeholder="Doe" required>
+          </div>
+        </div>
+
+        <!-- Age -->
+        <div class="flex flex-wrap -mx-3 mb-6">
+          <div class="w-full px-3">
+            <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="age">
+              Age
+            </label>
+            <input class="appearance-none block w-full bg-gray-200 text-gray-700 border rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white" id="age" type="number" placeholder="Age" required>
+          </div>
+        </div>
+
+        <!-- Address -->
+        <div class="flex flex-wrap -mx-3 mb-6">
+          <div class="w-full px-3">
+            <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="address">
+              Full Address
+            </label>
+            <input class="appearance-none block w-full bg-gray-200 text-gray-700 border rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:bg-white" id="address" type="text" placeholder="123 Main St, City, State" required>
+          </div>
+        </div>
+
+        <!-- Gender -->
+        <div class="flex flex-wrap -mx-3 mb-6">
+          <div class="w-full px-3">
+            <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2">
+              Gender
+            </label>
+            <div class="flex items-center justify-start space-x-6 mt-2">
+              <label class="inline-flex items-center">
+                <input type="radio" class="form-radio text-indigo-600" name="gender" value="male" required>
+                <span class="ml-2 text-gray-700">Male</span>
+              </label>
+              <label class="inline-flex items-center">
+                <input type="radio" class="form-radio text-indigo-600" name="gender" value="female">
+                <span class="ml-2 text-gray-700">Female</span>
+              </label>
+              <label class="inline-flex items-center">
+                <input type="radio" class="form-radio text-indigo-600" name="gender" value="other">
+                <span class="ml-2 text-gray-700">Other</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- City, State, Zip -->
+        <div class="flex flex-wrap -mx-3 mb-2">
+          <div class="w-full md:w-1/3 px-3 mb-6 md:mb-0">
+            <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="city">
+              City
+            </label>
+            <input class="appearance-none block w-full bg-gray-200 text-gray-700 border rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white" id="city" type="text" placeholder="City" required>
+          </div>
+          <div class="w-full md:w-1/3 px-3 mb-6 md:mb-0">
+            <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="state">
+              State
+            </label>
+            <div class="relative">
+              <select class="block appearance-none w-full bg-gray-200 border text-gray-700 py-3 px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white" id="state" required>
+                <option value="">Select</option>
+                <option>New Mexico</option>
+                <option>Texas</option>
+                <option>California</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                <svg class="fill-current h-4 w-4" viewBox="0 0 20 20">
+                  <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="w-full md:w-1/3 px-3 mb-6 md:mb-0">
+            <label class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2" for="zip">
+              Zip
+            </label>
+            <input class="appearance-none block w-full bg-gray-200 text-gray-700 border rounded py-3 px-4 leading-tight focus:outline-none focus:bg-white" id="zip" type="text" placeholder="90210" required>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="flex justify-end">
+          <button type="submit" class="mt-6 bg-indigo-500 hover:bg-indigo-700 text-white font-bold py-2 px-6 rounded">
+            Submit
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+  <!-- Profile Card (initially hidden) -->
+<!-- <div id="profile-card" class="hidden mt-10 p-8 bg-white rounded-xl shadow-xl w-full max-w-lg">
+  <h2 class="text-2xl font-bold mb-4">Temporary Profile</h2>
+  <p><strong>Name:</strong> <span id="profile-name"></span></p>
+  <p><strong>Age:</strong> <span id="profile-age"></span></p>
+  <p><strong>Address:</strong> <span id="profile-address"></span></p>
+  <p><strong>Gender:</strong> <span id="profile-gender"></span></p>
+  <p><strong>City:</strong> <span id="profile-city"></span></p>
+  <p><strong>State:</strong> <span id="profile-state"></span></p>
+  <p><strong>Zip:</strong> <span id="profile-zip"></span></p>
+</div>
+ -->
+</section>
+
+<!-- Profiles and Order Summary inside the same section -->
+<section class="container mx-auto px-4 flex flex-col md:flex-row gap-8 mt-10">
+
+  <!-- Passenger Profiles Container -->
+  <div class="w-full md:w-2/3">
+    <div class="bg-white p-6 rounded-2xl shadow-xl space-y-6">
+      
+      <!-- Passenger 1 -->
+      <div class="flex items-start justify-between border-b pb-4">
+        <div>
+          <div class="text-xs text-gray-500 font-medium">Passenger 1</div>
+          <h2 class="text-lg font-semibold text-gray-900" id="submitted-name">Name</h2>
+        </div>
+        <div class="text-right text-xs text-gray-500" id="submitted-date">Age</div>
+      </div>
+
+      <!-- Passenger 2 -->
+      <div class="flex items-start justify-between border-b pb-4">
+        <div>
+          <div class="text-xs text-gray-500 font-medium">Passenger 2</div>
+          <h2 class="text-lg font-semibold text-gray-900" id="submitted-name-2">Name</h2>
+        </div>
+        <div class="text-right text-xs text-gray-500" id="submitted-date-2">Age</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Order Summary Container -->
+  <div class="w-full md:w-1/3">
+    <div class="bg-white rounded-lg shadow-md p-4 sm:p-6 sticky top-4">
+      <h2 class="text-xl font-bold mb-4">Order Summary</h2>
+      <div class="space-y-3 mb-4">
+        <div class="flex justify-between">
+          <span class="text-gray-600">Subtotal</span>
+          <span class="font-medium" x-text="'$' + subtotal.toFixed(2)"></span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-gray-600">Shipping</span>
+          <span class="font-medium" x-text="'$' + shippingCost.toFixed(2)"></span>
+        </div>
+        <div x-show="discount > 0" class="flex justify-between text-green-600">
+          <span>Discount</span>
+          <span class="font-medium" x-text="'-$' + discount.toFixed(2)"></span>
+        </div>
+        <div class="flex justify-between text-gray-600">
+          <span>Tax</span>
+          <span class="font-medium" x-text="'$' + calculateTax().toFixed(2)"></span>
+        </div>
+        <div class="border-t pt-3 mt-3">
+          <div class="flex justify-between font-bold text-lg">
+            <span>Total</span>
+            <span x-text="'$' + total.toFixed(2)"></span>
+          </div>
+        </div>
+      </div>
+
+      <button 
+        class="w-full bg-blue-600 text-white py-3 rounded-lg font-medium hover:bg-blue-700 transition flex items-center justify-center"
+        :disabled="cartItems.length === 0"
+        :class="{'opacity-50 cursor-not-allowed': cartItems.length === 0}"
+      >
+        <i class="fas fa-lock mr-2"></i> Proceed to Checkout
+      </button>
+
+      <div class="flex items-center justify-center mt-4 text-sm text-gray-600">
+        <i class="fas fa-shield-alt mr-2"></i> Secure Checkout
+      </div>
+
+      <div class="flex justify-center space-x-2 mt-4">
+        <i class="fab fa-cc-visa text-2xl text-blue-900"></i>
+        <i class="fab fa-cc-mastercard text-2xl text-red-600"></i>
+        <i class="fab fa-cc-amex text-blue-500 text-2xl"></i>
+        <i class="fab fa-cc-paypal text-blue-700 text-2xl"></i>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+
+
+
+
+  <!-- Firebase Scripts -->
+  <script src="https://www.gstatic.com/firebasejs/7.14.5/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/7.14.5/firebase-firestore.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDmxZKHPmzlt62DNCZ07ShxpOUbz9u7ayk",
+      authDomain: "ticket-chatbot.firebaseapp.com",
+      projectId: "ticket-chatbot",
+      storageBucket: "ticket-chatbot.appspot.com",
+      messagingSenderId: "728644133714",
+      appId: "1:728644133714:web:9631db78b849f17d2a908b",
+      measurementId: "G-V3SRML2F3K"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // Submit Form Data
+    document.getElementById('payment-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const firstName = document.getElementById('first-name').value;
+      const lastName = document.getElementById('last-name').value;
+      const age = document.getElementById('age').value;
+      const address = document.getElementById('address').value;
+      const gender = document.querySelector('input[name="gender"]:checked')?.value;
+      const city = document.getElementById('city').value;
+      const state = document.getElementById('state').value;
+      const zip = document.getElementById('zip').value;
+
+      db.collection('payments').add({
+        firstName,
+        lastName,
+        age,
+        address,
+        gender,
+        city,
+        state,
+        zip,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      })
+      .then(() => {
+        alert('Data submitted successfully!');
+        document.getElementById('payment-form').reset();
+      })
+      .catch((error) => {
+        console.error('Error writing document: ', error);
+      });
+    });
+    document.getElementById('payment-form').addEventListener('submit', function(e) {
+  e.preventDefault(); // Prevent the form from submitting
+
+  // Collect the form data for Passenger 1
+  const firstName1 = document.getElementById('first-name-1').value;
+  const lastName1 = document.getElementById('last-name-1').value;
+  const age1 = document.getElementById('age-1').value;
+
+  // Collect the form data for Passenger 2
+  const firstName2 = document.getElementById('first-name-2').value;
+  const lastName2 = document.getElementById('last-name-2').value;
+  const age2 = document.getElementById('age-2').value;
+
+  // Send the data to Firestore (you can adjust this based on your needs)
+  db.collection('payments').add({
+    passenger1: {
+      firstName: firstName1,
+      lastName: lastName1,
+      age: age1
+    },
+    passenger2: {
+      firstName: firstName2,
+      lastName: lastName2,
+      age: age2
+    },
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  })
+  .then(() => {
+    alert('Data submitted successfully!');
+    
+    // Reset the form after submission
+    document.getElementById('payment-form').reset();
+
+    // Update the profile section with Passenger 1 and Passenger 2 data
+    document.getElementById('submitted-name').textContent = firstName + ' ' + lastName;
+    document.getElementById('submitted-date').textContent = 'Age: ' + age;
+
+    document.getElementById('submitted-name-2').textContent = firstName + ' ' + lastName2;
+    document.getElementById('submitted-date-2').textContent = 'Age: ' + age;
+
+    // Optionally show the profile section (if hidden by default)
+    document.getElementById('profile-section').classList.remove('hidden');
+  })
+  .catch((error) => {
+    console.error('Error writing document: ', error);
+  });
+});
+// header animation
+   //header animation 
+    
+   let position = 0;
+let direction = 1;
+const header = document.querySelector('header');
+
+function animateBackground() {
+  position += direction * 0.05; // 🌟 much slower (was 0.5)
+
+  if (position > 100 || position < 0) {
+    direction *= -1;
+  }
+
+  header.style.backgroundPosition = position + "% 50%";
+
+  requestAnimationFrame(animateBackground);
+}
+
+animateBackground();
+
+let wave = document.querySelector('.white-wave');
+let wavePos = -50;
+
+function animateWave() {
+  wavePos += 0.02; // 🌟 much slower wave (was 0.1)
+
+  if (wavePos > 100) {
+    wavePos = -50;
+  }
+
+  wave.style.left = wavePos + "%";
+
+  requestAnimationFrame(animateWave);
+}
+
+animateWave();
+
+
+  </script>
+
+</body>
+</html>
